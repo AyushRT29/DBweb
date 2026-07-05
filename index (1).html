@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Indraprastha Family Restaurant & Dhaba </title>
+<title>Indraprastha Family Restaurant & Dhaba — Mohandi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -64,6 +64,52 @@
   .nav-cta{
     background:var(--dhaba-red); color:#fff !important; padding:9px 20px;
     border-radius:30px; font-size:0.85rem; font-weight:600;
+  }
+
+  .hamburger{
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:38px; height:38px; background:none; border:none; cursor:pointer;
+    padding:0;
+  }
+  .hamburger span{
+    display:block; width:24px; height:2.5px; background:var(--maroon);
+    border-radius:2px; transition:transform .3s, opacity .3s;
+  }
+  .hamburger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed; top:0; left:0; right:0; z-index:99;
+    background:var(--cream); border-bottom:2px solid var(--marigold-deep);
+    display:flex; flex-direction:column;
+    padding:80px 8% 24px;
+    transform:translateY(-100%);
+    transition:transform .35s ease;
+    box-shadow:0 12px 30px rgba(0,0,0,0.12);
+  }
+  .mobile-menu.open{ transform:translateY(0); }
+  .mobile-menu a{
+    padding:14px 0; font-size:1.05rem; font-weight:600; color:var(--maroon);
+    border-bottom:1px solid rgba(122,32,32,0.1);
+  }
+  .mobile-menu a:last-child{ border-bottom:none; text-align:center; margin-top:10px; }
+
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+
+  .lang-toggle{
+    display:flex; align-items:center; justify-content:center;
+    min-width:44px; height:34px; padding:0 14px;
+    border-radius:20px; border:2px solid var(--dhaba-red);
+    background:#fff; color:var(--dhaba-red); font-weight:700; font-size:0.8rem;
+    cursor:pointer; transition:background .25s, color .25s;
+    font-family:'Poppins',sans-serif;
+  }
+  .lang-toggle:hover{ background:var(--dhaba-red); color:#fff; }
+
+  @media (max-width:720px){
+    .nav-cta{display:none;}
+    .hamburger{display:flex;}
   }
 
   /* ---------- hero ---------- */
@@ -265,6 +311,71 @@
   footer p{font-size:0.85rem; line-height:1.8;}
   footer .veg-mark{margin-right:4px;}
   footer .mascot-mini{width:70px; margin:0 auto 18px; display:block;}
+
+  /* ================= MOBILE OPTIMIZATION ================= */
+  @media (max-width:860px){
+    section{ padding:70px 6%; }
+    .section-head{ margin-bottom:44px; }
+    .about{ gap:50px; }
+    .about-visual{ max-width:280px; margin:0 auto; }
+    .loc-grid{ gap:36px; }
+    .loc-card{ padding:30px 26px; }
+    .menu-card[style*="span 2"]{ grid-column:span 1 !important; }
+    .strip{ gap:34px; padding:50px 6%; }
+  }
+
+  @media (max-width:600px){
+    nav{ padding:12px 5%; }
+    .brand{ font-size:1rem; }
+    .brand svg{ width:28px; height:28px; }
+
+    .hero{ padding:100px 6% 70px; min-height:auto; }
+    .sunburst{ width:900px; height:900px; }
+    .bunting{ height:46px; }
+    .flag{ border-left-width:11px; border-right-width:11px; border-top-width:18px; }
+    .veg-badge{ font-size:0.68rem; padding:6px 14px; margin-bottom:18px; }
+    .hero h1{ font-size:2.5rem; -webkit-text-stroke:1.4px var(--dhaba-red-deep); text-shadow:3px 4px 0 var(--dhaba-red-deep); }
+    .hero .subtitle{ font-size:0.95rem; letter-spacing:1.5px; margin-top:10px; }
+    .hero .hindi-line{ font-size:0.82rem; padding:5px 14px; margin-top:12px; }
+    .hero-ctas{ margin-top:30px; gap:12px; }
+    .btn{ padding:12px 22px; font-size:0.88rem; }
+    .mascot-wrap{ width:160px; margin-top:14px; }
+    .scroll-cue{ display:none; }
+
+    section{ padding:56px 6%; }
+    .section-head{ margin-bottom:34px; }
+    .section-head p{ font-size:0.92rem; }
+
+    .about-copy h3{ font-size:1.5rem; }
+    .about-copy p{ font-size:0.94rem; }
+    .about-tags{ gap:8px; }
+    .tag{ font-size:0.78rem; padding:7px 13px; }
+    .speech-bubble{ font-size:0.75rem; padding:8px 12px; top:-10px; right:0; }
+
+    .strip{ gap:24px 20px; }
+    .strip-item{ max-width:120px; }
+    .strip-item svg{ width:56px; height:56px; }
+    .strip-item p{ font-size:0.78rem; }
+
+    .menu-grid{ gap:20px; }
+    .menu-card{ padding:24px 20px 16px; }
+    .menu-card h3{ font-size:1rem; padding:7px 18px; margin-bottom:14px; }
+    .menu-item{ font-size:0.88rem; }
+    .menu-card[style*="span 2"] > div{ grid-template-columns:1fr !important; }
+    .beverage-note{ padding:20px 22px; margin-top:36px; }
+    .parcel-strip{ font-size:0.8rem; text-align:center; }
+
+    .loc-card{ padding:26px 20px; }
+    .loc-row{ gap:12px; margin-bottom:20px; }
+    .loc-icon{ width:36px; height:36px; }
+    .loc-row h4{ font-size:0.85rem; }
+    .loc-row p{ font-size:0.9rem; }
+    .map-visual{ min-height:260px; }
+    .map-visual svg{ width:50%; }
+
+    footer{ padding:40px 6% 26px; }
+    footer p{ font-size:0.78rem; }
+  }
 </style>
 </head>
 <body>
@@ -278,12 +389,24 @@
     Indraprastha
   </div>
   <div class="nav-links">
-    <a href="#about">About</a>
-    <a href="#menu">Menu</a>
-    <a href="#location">Visit Us</a>
+    <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+    <a href="#menu" data-en="Menu" data-hi="मेन्यू">Menu</a>
+    <a href="#location" data-en="Visit Us" data-hi="हमें खोजें">Visit Us</a>
   </div>
-  <a href="#location" class="nav-cta">Directions</a>
+  <div class="nav-right">
+    <a href="#location" class="nav-cta" data-en="Directions" data-hi="दिशा-निर्देश">Directions</a>
+    <button class="lang-toggle" id="langToggle" aria-label="Switch language">हिं</button>
+    <button class="hamburger" id="hamburgerBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" data-en="About" data-hi="हमारे बारे में">About</a>
+  <a href="#menu" data-en="Menu" data-hi="मेन्यू">Menu</a>
+  <a href="#location" data-en="Visit Us" data-hi="हमें खोजें">Visit Us</a>
+  <a href="#location" class="btn btn-primary" style="margin-top:6px;" data-en="Get Directions" data-hi="दिशा-निर्देश पाएं">Get Directions</a>
+</div>
 
 <section class="hero">
   <div class="sunburst"></div>
@@ -294,14 +417,14 @@
     <div class="flag"></div><div class="flag"></div><div class="flag"></div>
   </div>
 
-  <div class="veg-badge"><span class="veg-mark"></span> Shuddh Shakahari &nbsp;•&nbsp; 100% Pure Vegetarian</div>
-  <h1 class="display">INDRAPRASTHA</h1>
-  <div class="subtitle">Family Restaurant &amp; Dhaba</div>
+  <div class="veg-badge"><span class="veg-mark"></span> <span data-en="Shuddh Shakahari  •  100% Pure Vegetarian" data-hi="शुद्ध शाकाहारी • 100% शुद्ध शाकाहारी भोजन">Shuddh Shakahari &nbsp;•&nbsp; 100% Pure Vegetarian</span></div>
+  <h1 class="display" data-en="INDRAPRASTHA" data-hi="इन्द्रप्रस्थ">INDRAPRASTHA</h1>
+  <div class="subtitle" data-en="Family Restaurant &amp; Dhaba" data-hi="फैमिली रेस्टोरेंट एंड ढाबा">Family Restaurant &amp; Dhaba</div>
   <div class="hindi-line">इन्द्रप्रस्थ फेमिली रेस्टोरेंट एण्ड ढाबा — बिलासपुर</div>
 
   <div class="hero-ctas">
-    <a href="#menu" class="btn btn-primary">See the Menu</a>
-    <a href="#location" class="btn btn-ghost">Get Directions</a>
+    <a href="#menu" class="btn btn-primary" data-en="See the Menu" data-hi="मेन्यू देखें">See the Menu</a>
+    <a href="#location" class="btn btn-ghost" data-en="Get Directions" data-hi="दिशा-निर्देश पाएं">Get Directions</a>
   </div>
 
   <!-- Dhaba wala mascot -->
@@ -358,12 +481,12 @@
     </svg>
   </div>
 
-  <div class="scroll-cue">Scroll ↓</div>
+  <div class="scroll-cue" data-en="Scroll ↓" data-hi="स्क्रॉल करें ↓">Scroll ↓</div>
 </section>
 
 <section class="about" id="about">
   <div class="about-visual reveal">
-    <span class="speech-bubble">Aaiye, thali garam hai! 🍛</span>
+    <span class="speech-bubble" data-en="Aaiye, thali garam hai! 🍛" data-hi="आइए, थाली गरम है! 🍛">Aaiye, thali garam hai! 🍛</span>
     <svg viewBox="0 0 400 400" fill="none">
       <circle cx="200" cy="200" r="170" stroke="#F5A623" stroke-width="2" opacity="0.5"/>
       <circle cx="200" cy="200" r="140" stroke="#E23E3E" stroke-width="2" stroke-dasharray="2 10"/>
@@ -379,14 +502,14 @@
     </svg>
   </div>
   <div class="about-copy reveal">
-    <span class="eyebrow">Our Story</span>
-    <h3>A dhaba table, kept the way families remember it</h3>
-    <p>Indraprastha has always run on one simple rule: cook it the way ghar ka khaana is cooked, and let people eat until they're full. No shortcuts, no frozen gravies — just tadka hitting hot ghee, tandoors glowing through the evening rush, and a thali that keeps getting refilled without anyone asking twice.</p>
-    <p>It's the kind of place where a highway trucker, a college group splitting a paratha basket, and three generations of the same family celebrating a birthday all end up at neighbouring tables — and somehow, the dhaba feels exactly right for all of them.</p>
+    <span class="eyebrow" data-en="Our Story" data-hi="हमारी कहानी">Our Story</span>
+    <h3 data-en="A dhaba table, kept the way families remember it" data-hi="एक ढाबा टेबल, जैसा परिवारों को याद है">A dhaba table, kept the way families remember it</h3>
+    <p data-en="Indraprastha has always run on one simple rule: cook it the way ghar ka khaana is cooked, and let people eat until they're full. No shortcuts, no frozen gravies — just tadka hitting hot ghee, tandoors glowing through the evening rush, and a thali that keeps getting refilled without anyone asking twice." data-hi="इन्द्रप्रस्थ का एक ही सीधा नियम है: खाना बिल्कुल वैसे बनाओ जैसे घर पर बनता है, और लोगों को जी भरकर खिलाओ। कोई शॉर्टकट नहीं, कोई जमी हुई ग्रेवी नहीं — बस गरम घी में तड़कता तड़का, शाम की भीड़ में दहकता तंदूर, और एक थाली जो बिना पूछे बार-बार भरती रहती है।">Indraprastha has always run on one simple rule: cook it the way ghar ka khaana is cooked, and let people eat until they're full. No shortcuts, no frozen gravies — just tadka hitting hot ghee, tandoors glowing through the evening rush, and a thali that keeps getting refilled without anyone asking twice.</p>
+    <p data-en="It's the kind of place where a highway trucker, a college group splitting a paratha basket, and three generations of the same family celebrating a birthday all end up at neighbouring tables — and somehow, the dhaba feels exactly right for all of them." data-hi="यह वह जगह है जहाँ एक ट्रक ड्राइवर, पराठा बाँटता कॉलेज का ग्रुप, और जन्मदिन मनाता तीन पीढ़ियों वाला परिवार — सब पास-पास की टेबल पर बैठे मिल जाते हैं, और फिर भी यह ढाबा हर किसी के लिए बिल्कुल सही लगता है।">It's the kind of place where a highway trucker, a college group splitting a paratha basket, and three generations of the same family celebrating a birthday all end up at neighbouring tables — and somehow, the dhaba feels exactly right for all of them.</p>
     <div class="about-tags">
-      <span class="tag"><span class="veg-mark"></span> Pure Vegetarian</span>
-      <span class="tag">🔥 Live Tandoor</span>
-      <span class="tag">📦 Parcel Available</span>
+      <span class="tag"><span class="veg-mark"></span> <span data-en="Pure Vegetarian" data-hi="शुद्ध शाकाहारी">Pure Vegetarian</span></span>
+      <span class="tag" data-en="🔥 Live Tandoor" data-hi="🔥 लाइव तंदूर">🔥 Live Tandoor</span>
+      <span class="tag" data-en="📦 Parcel Available" data-hi="📦 पार्सल उपलब्ध">📦 Parcel Available</span>
     </div>
   </div>
 </section>
@@ -394,92 +517,92 @@
 <div class="strip">
   <div class="strip-item reveal">
     <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#E23E3E" stroke-width="2" fill="#FFF8E8"/><path d="M40 14 C50 26 50 38 40 50 C30 38 30 26 40 14Z" fill="#E23E3E"/><path d="M40 50 L40 66" stroke="#E23E3E" stroke-width="2"/></svg>
-    <p>Hand-tossed Tandoori Rotis</p>
+    <p data-en="Hand-tossed Tandoori Rotis" data-hi="हाथ से बनी तंदूरी रोटियाँ">Hand-tossed Tandoori Rotis</p>
   </div>
   <div class="strip-item reveal">
     <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#3E7C3E" stroke-width="2" fill="#FFF8E8"/><rect x="20" y="30" width="40" height="26" rx="4" fill="#3E7C3E"/><circle cx="30" cy="30" r="5" fill="#3E7C3E"/><circle cx="50" cy="30" r="5" fill="#3E7C3E"/></svg>
-    <p>Slow-Cooked Paneer Sabzis</p>
+    <p data-en="Slow-Cooked Paneer Sabzis" data-hi="धीमी आंच में पकी पनीर सब्ज़ियाँ">Slow-Cooked Paneer Sabzis</p>
   </div>
   <div class="strip-item reveal">
     <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#F5A623" stroke-width="2" fill="#FFF8E8"/><ellipse cx="40" cy="46" rx="20" ry="10" fill="#F5A623"/><rect x="20" y="30" width="40" height="16" rx="8" fill="#F5A623"/></svg>
-    <p>Dal Tadka, Dhaba Style</p>
+    <p data-en="Dal Tadka, Dhaba Style" data-hi="ढाबा स्टाइल दाल तड़का">Dal Tadka, Dhaba Style</p>
   </div>
   <div class="strip-item reveal">
     <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#C22A2A" stroke-width="2" fill="#FFF8E8"/><path d="M28 24 L52 24 L48 56 L32 56 Z" fill="#C22A2A"/></svg>
-    <p>Chai, Coffee &amp; Lassi</p>
+    <p data-en="Chai, Coffee &amp; Lassi" data-hi="चाय, कॉफ़ी और लस्सी">Chai, Coffee &amp; Lassi</p>
   </div>
 </div>
 
 <section class="menu-section" id="menu">
   <div class="section-head">
-    <span class="eyebrow">Our Menu</span>
-    <h2>What's Cooking Today</h2>
-    <p>Every dish made fresh to order — prices below are per plate unless noted.</p>
+    <span class="eyebrow" data-en="Our Menu" data-hi="हमारा मेन्यू">Our Menu</span>
+    <h2 data-en="What's Cooking Today" data-hi="आज क्या बन रहा है">What's Cooking Today</h2>
+    <p data-en="Every dish made fresh to order — prices below are per plate unless noted." data-hi="हर डिश ऑर्डर पर ताज़ा बनाई जाती है — नीचे दिए दाम प्रति प्लेट हैं।">Every dish made fresh to order — prices below are per plate unless noted.</p>
   </div>
 
   <div class="menu-grid">
 
     <div class="menu-card reveal">
-      <h3>Starters</h3>
-      <div class="menu-item"><span class="name">Dried Papad</span><span class="dots"></span><span class="price">₹30</span></div>
-      <div class="menu-item"><span class="name">Fried Papad</span><span class="dots"></span><span class="price">₹35</span></div>
-      <div class="menu-item"><span class="name">Masala Papad</span><span class="dots"></span><span class="price">₹40</span></div>
-      <div class="menu-item"><span class="name">French Fries</span><span class="dots"></span><span class="price">₹100</span></div>
-      <div class="menu-item"><span class="name">Chana Roast</span><span class="dots"></span><span class="price">₹130</span></div>
-      <div class="menu-item"><span class="name">Chana Chilli</span><span class="dots"></span><span class="price">₹150</span></div>
-      <div class="menu-item"><span class="name">Paneer Chilli</span><span class="dots"></span><span class="price">₹150</span></div>
-      <div class="menu-item"><span class="name">Sweet Corn Crispy</span><span class="dots"></span><span class="price">₹150</span></div>
-      <div class="menu-item"><span class="name">Mushroom Chilli</span><span class="dots"></span><span class="price">₹200</span></div>
+      <h3 data-en="Starters" data-hi="स्टार्टर">Starters</h3>
+      <div class="menu-item"><span class="name" data-en="Dried Papad" data-hi="पापड़ ड्राई">Dried Papad</span><span class="dots"></span><span class="price">₹30</span></div>
+      <div class="menu-item"><span class="name" data-en="Fried Papad" data-hi="पापड़ फ्राई">Fried Papad</span><span class="dots"></span><span class="price">₹35</span></div>
+      <div class="menu-item"><span class="name" data-en="Masala Papad" data-hi="मसाला पापड़">Masala Papad</span><span class="dots"></span><span class="price">₹40</span></div>
+      <div class="menu-item"><span class="name" data-en="French Fries" data-hi="फिंगर चिप्स">French Fries</span><span class="dots"></span><span class="price">₹100</span></div>
+      <div class="menu-item"><span class="name" data-en="Chana Roast" data-hi="चना रोस्ट">Chana Roast</span><span class="dots"></span><span class="price">₹130</span></div>
+      <div class="menu-item"><span class="name" data-en="Chana Chilli" data-hi="चना चिल्ली">Chana Chilli</span><span class="dots"></span><span class="price">₹150</span></div>
+      <div class="menu-item"><span class="name" data-en="Paneer Chilli" data-hi="पनीर चिल्ली">Paneer Chilli</span><span class="dots"></span><span class="price">₹150</span></div>
+      <div class="menu-item"><span class="name" data-en="Sweet Corn Crispy" data-hi="स्वीट कॉर्न क्रिस्पी">Sweet Corn Crispy</span><span class="dots"></span><span class="price">₹150</span></div>
+      <div class="menu-item"><span class="name" data-en="Mushroom Chilli" data-hi="मशरूम चिल्ली">Mushroom Chilli</span><span class="dots"></span><span class="price">₹200</span></div>
     </div>
 
     <div class="menu-card reveal">
-      <h3>Roti &amp; Paratha</h3>
-      <div class="menu-item"><span class="name">Tava Roti</span><span class="dots"></span><span class="price">₹10</span></div>
-      <div class="menu-item"><span class="name">Tava Butter Roti</span><span class="dots"></span><span class="price">₹12</span></div>
-      <div class="menu-item"><span class="name">Tandoori Roti</span><span class="dots"></span><span class="price">₹12</span></div>
-      <div class="menu-item"><span class="name">Tandoori Butter Roti</span><span class="dots"></span><span class="price">₹15</span></div>
-      <div class="menu-item"><span class="name">Plain Paratha</span><span class="dots"></span><span class="price">₹35</span></div>
-      <div class="menu-item"><span class="name">Aloo Paratha</span><span class="dots"></span><span class="price">₹60</span></div>
-      <div class="menu-item"><span class="name">Paneer Paratha</span><span class="dots"></span><span class="price">₹100</span></div>
+      <h3 data-en="Roti &amp; Paratha" data-hi="रोटी और पराठा">Roti &amp; Paratha</h3>
+      <div class="menu-item"><span class="name" data-en="Tava Roti" data-hi="तवा रोटी">Tava Roti</span><span class="dots"></span><span class="price">₹10</span></div>
+      <div class="menu-item"><span class="name" data-en="Tava Butter Roti" data-hi="तवा बटर रोटी">Tava Butter Roti</span><span class="dots"></span><span class="price">₹12</span></div>
+      <div class="menu-item"><span class="name" data-en="Tandoori Roti" data-hi="तन्दुरी रोटी">Tandoori Roti</span><span class="dots"></span><span class="price">₹12</span></div>
+      <div class="menu-item"><span class="name" data-en="Tandoori Butter Roti" data-hi="तन्दुरी बटर रोटी">Tandoori Butter Roti</span><span class="dots"></span><span class="price">₹15</span></div>
+      <div class="menu-item"><span class="name" data-en="Plain Paratha" data-hi="पराठा प्लेन">Plain Paratha</span><span class="dots"></span><span class="price">₹35</span></div>
+      <div class="menu-item"><span class="name" data-en="Aloo Paratha" data-hi="आलू पराठा">Aloo Paratha</span><span class="dots"></span><span class="price">₹60</span></div>
+      <div class="menu-item"><span class="name" data-en="Paneer Paratha" data-hi="पनीर पराठा">Paneer Paratha</span><span class="dots"></span><span class="price">₹100</span></div>
     </div>
 
     <div class="menu-card reveal">
-      <h3>Rice</h3>
-      <div class="menu-item"><span class="name">Plain Rice</span><span class="dots"></span><span class="price">₹70</span></div>
-      <div class="menu-item"><span class="name">Jeera Rice</span><span class="dots"></span><span class="price">₹90</span></div>
-      <div class="menu-item"><span class="name">Masala Rice</span><span class="dots"></span><span class="price">₹100</span></div>
-      <div class="menu-item"><span class="name">Dal Lapeta</span><span class="dots"></span><span class="price">₹100</span></div>
-      <div class="menu-item"><span class="name">Veg Biryani</span><span class="dots"></span><span class="price">₹140</span></div>
+      <h3 data-en="Rice" data-hi="चावल">Rice</h3>
+      <div class="menu-item"><span class="name" data-en="Plain Rice" data-hi="प्लेन राईस">Plain Rice</span><span class="dots"></span><span class="price">₹70</span></div>
+      <div class="menu-item"><span class="name" data-en="Jeera Rice" data-hi="जिरा राईस">Jeera Rice</span><span class="dots"></span><span class="price">₹90</span></div>
+      <div class="menu-item"><span class="name" data-en="Masala Rice" data-hi="मसाला राईस">Masala Rice</span><span class="dots"></span><span class="price">₹100</span></div>
+      <div class="menu-item"><span class="name" data-en="Dal Lapeta" data-hi="दाल लपेटा">Dal Lapeta</span><span class="dots"></span><span class="price">₹100</span></div>
+      <div class="menu-item"><span class="name" data-en="Veg Biryani" data-hi="वेज बिरयानी">Veg Biryani</span><span class="dots"></span><span class="price">₹140</span></div>
     </div>
 
     <div class="menu-card reveal">
-      <h3>Dal</h3>
-      <div class="menu-item"><span class="name">Plain Dal</span><span class="dots"></span><span class="price">₹80</span></div>
-      <div class="menu-item"><span class="name">Dal Fry</span><span class="dots"></span><span class="price">₹100</span></div>
-      <div class="menu-item"><span class="name">Dal Tadka</span><span class="dots"></span><span class="price">₹120</span></div>
+      <h3 data-en="Dal" data-hi="दाल">Dal</h3>
+      <div class="menu-item"><span class="name" data-en="Plain Dal" data-hi="प्लेन दाल">Plain Dal</span><span class="dots"></span><span class="price">₹80</span></div>
+      <div class="menu-item"><span class="name" data-en="Dal Fry" data-hi="दाल फ्राई">Dal Fry</span><span class="dots"></span><span class="price">₹100</span></div>
+      <div class="menu-item"><span class="name" data-en="Dal Tadka" data-hi="दाल तड़का">Dal Tadka</span><span class="dots"></span><span class="price">₹120</span></div>
     </div>
 
     <div class="menu-card reveal" style="grid-column:span 2;">
-      <h3>Sabziyaan</h3>
+      <h3 data-en="Sabziyaan" data-hi="सब्ज़ियाँ">Sabziyaan</h3>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 30px;">
         <div>
-          <div class="menu-item"><span class="name">Paneer Masala</span><span class="dots"></span><span class="price">₹200</span></div>
-          <div class="menu-item"><span class="name">Paneer Mutter</span><span class="dots"></span><span class="price">₹200</span></div>
-          <div class="menu-item"><span class="name">Paneer Palak</span><span class="dots"></span><span class="price">₹200</span></div>
-          <div class="menu-item"><span class="name">Paneer Bhurji</span><span class="dots"></span><span class="price">₹250</span></div>
-          <div class="menu-item"><span class="name">Mushroom Masala</span><span class="dots"></span><span class="price">₹200</span></div>
-          <div class="menu-item"><span class="name">Mutter Masala</span><span class="dots"></span><span class="price">₹160</span></div>
-          <div class="menu-item"><span class="name">Mix Veg</span><span class="dots"></span><span class="price">₹160</span></div>
-          <div class="menu-item"><span class="name">Tamatar Chutney</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name" data-en="Paneer Masala" data-hi="पनीर मसाला">Paneer Masala</span><span class="dots"></span><span class="price">₹200</span></div>
+          <div class="menu-item"><span class="name" data-en="Paneer Mutter" data-hi="पनीर मटर">Paneer Mutter</span><span class="dots"></span><span class="price">₹200</span></div>
+          <div class="menu-item"><span class="name" data-en="Paneer Palak" data-hi="पनीर पालक">Paneer Palak</span><span class="dots"></span><span class="price">₹200</span></div>
+          <div class="menu-item"><span class="name" data-en="Paneer Bhurji" data-hi="पनीर भुजी">Paneer Bhurji</span><span class="dots"></span><span class="price">₹250</span></div>
+          <div class="menu-item"><span class="name" data-en="Mushroom Masala" data-hi="मशरूम मसाला">Mushroom Masala</span><span class="dots"></span><span class="price">₹200</span></div>
+          <div class="menu-item"><span class="name" data-en="Mutter Masala" data-hi="मटर मसाला">Mutter Masala</span><span class="dots"></span><span class="price">₹160</span></div>
+          <div class="menu-item"><span class="name" data-en="Mix Veg" data-hi="मिक्सवेज">Mix Veg</span><span class="dots"></span><span class="price">₹160</span></div>
+          <div class="menu-item"><span class="name" data-en="Tamatar Chutney" data-hi="टमाटर चटनी">Tamatar Chutney</span><span class="dots"></span><span class="price">₹140</span></div>
         </div>
         <div>
-          <div class="menu-item"><span class="name">Sev-Bhaji Doodh</span><span class="dots"></span><span class="price">₹140</span></div>
-          <div class="menu-item"><span class="name">Sev Tamatar</span><span class="dots"></span><span class="price">₹140</span></div>
-          <div class="menu-item"><span class="name">Chana Masala</span><span class="dots"></span><span class="price">₹140</span></div>
-          <div class="menu-item"><span class="name">Gobhi Masala</span><span class="dots"></span><span class="price">₹140</span></div>
-          <div class="menu-item"><span class="name">Karela Masala</span><span class="dots"></span><span class="price">₹140</span></div>
-          <div class="menu-item"><span class="name">Bhindi Masala</span><span class="dots"></span><span class="price">₹140</span></div>
-          <div class="menu-item"><span class="name">Aloo Jeera</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name" data-en="Sev-Bhaji Doodh" data-hi="सेव भाजी दूध में">Sev-Bhaji Doodh</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name" data-en="Sev Tamatar" data-hi="सेव टमाटर">Sev Tamatar</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name" data-en="Chana Masala" data-hi="चना मसाला">Chana Masala</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name" data-en="Gobhi Masala" data-hi="गोभी मसाला">Gobhi Masala</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name" data-en="Karela Masala" data-hi="करेला मसाला">Karela Masala</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name" data-en="Bhindi Masala" data-hi="भिण्डी मसाला">Bhindi Masala</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name" data-en="Aloo Jeera" data-hi="आलू जिरा">Aloo Jeera</span><span class="dots"></span><span class="price">₹140</span></div>
         </div>
       </div>
     </div>
@@ -487,38 +610,38 @@
   </div>
 
   <div class="beverage-note reveal">
-    <h4>Chai • Coffee • Lassi</h4>
-    <p>Fresh-brewed chai, filter coffee and thick lassi — ask your server for today's rates.</p>
+    <h4 data-en="Chai • Coffee • Lassi" data-hi="चाय • कॉफ़ी • लस्सी">Chai • Coffee • Lassi</h4>
+    <p data-en="Fresh-brewed chai, filter coffee and thick lassi — ask your server for today's rates." data-hi="ताज़ी बनी चाय, फ़िल्टर कॉफ़ी और गाढ़ी लस्सी — आज के दाम के लिए स्टाफ़ से पूछें।">Fresh-brewed chai, filter coffee and thick lassi — ask your server for today's rates.</p>
   </div>
 
-  <div class="parcel-strip">📦 पार्सल सुविधा उपलब्ध है — Parcel / Takeaway available</div>
+  <div class="parcel-strip" data-en="📦 Parcel / Takeaway available" data-hi="📦 पार्सल सुविधा उपलब्ध है">📦 पार्सल सुविधा उपलब्ध है — Parcel / Takeaway available</div>
 </section>
 
 <section class="location" id="location">
   <div class="section-head">
-    <span class="eyebrow">Visit Us</span>
-    <h2>Find Us in Mohandi,CG</h2>
+    <span class="eyebrow" data-en="Visit Us" data-hi="हमें खोजें">Visit Us</span>
+    <h2 data-en="Find Us in Mohandi" data-hi="मोहंडी में हमें खोजें">Find Us in Mohandi</h2>
   </div>
   <div class="loc-grid">
     <div class="loc-card reveal">
       <div class="loc-row">
         <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z" stroke="#E23E3E" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="#E23E3E" stroke-width="1.5"/></svg></div>
         <div>
-          <h4>Address</h4>
-          <p>Indraprastha Family Restaurant &amp; Dhaba, Mo, Chhattisgarh<br><span class="edit-flag">— add the exact street address here, or just rely on the "Get Directions" button which already points to your Google Maps pin</span></p>
+          <h4 data-en="Address" data-hi="पता">Address</h4>
+          <p><span data-en="Indraprastha Family Restaurant &amp; Dhaba, Mohandi, Chhattisgarh" data-hi="इन्द्रप्रस्थ फैमिली रेस्टोरेंट एंड ढाबा, मोहंडी, छत्तीसगढ़">Indraprastha Family Restaurant &amp; Dhaba, Mohandi, Chhattisgarh</span><br><span class="edit-flag">— add the exact street address here, or just rely on the "Get Directions" button which already points to your Google Maps pin</span></p>
         </div>
       </div>
       <div class="loc-row">
         <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E23E3E" stroke-width="1.5"/><path d="M12 7v5l3.5 2" stroke="#E23E3E" stroke-width="1.5"/></svg></div>
         <div>
-          <h4>Hours</h4>
-          <p>Open daily, 10:00 AM – 12:00 Midnight</p>
+          <h4 data-en="Hours" data-hi="समय">Hours</h4>
+          <p data-en="Open daily, 10:00 AM – 12:00 Midnight" data-hi="प्रतिदिन खुला, सुबह 10:00 – रात 12:00 बजे तक">Open daily, 10:00 AM – 12:00 Midnight</p>
         </div>
       </div>
       <div class="loc-row">
         <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 005 5L16 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" stroke="#E23E3E" stroke-width="1.3"/></svg></div>
         <div>
-          <h4>Call / WhatsApp</h4>
+          <h4 data-en="Call / WhatsApp" data-hi="कॉल / व्हाट्सएप">Call / WhatsApp</h4>
           <p>+91-XXXXX-XXXXX <span class="edit-flag">(swap in your number — search "XXXXX-XXXXX" in the code to find this spot)</span></p>
         </div>
       </div>
@@ -530,7 +653,7 @@
         <path d="M150 60 C185 95 185 140 150 175 C115 140 115 95 150 60Z" fill="#E23E3E" opacity="0.9"/>
         <circle cx="150" cy="115" r="16" fill="#fff"/>
       </svg>
-      <a href="https://maps.app.goo.gl/2es8eNYr615iiXXSA" target="_blank" rel="noopener" class="btn btn-primary map-cta">Open in Google Maps</a>
+      <a href="https://maps.app.goo.gl/dmbdvNA38eGNYDiF6" target="_blank" rel="noopener" class="btn btn-primary map-cta" data-en="Open in Google Maps" data-hi="गूगल मैप्स में खोलें">Open in Google Maps</a>
     </div>
   </div>
 </section>
@@ -551,10 +674,10 @@
       <circle cx="30" cy="30" r="28" fill="#FFC93C" stroke="#E23E3E" stroke-width="2"/>
       <text x="30" y="38" text-anchor="middle" font-family="Baloo Bhai 2" font-size="20" fill="#7A2020">IP</text>
     </svg>
-    Indraprastha Family Restaurant &amp; Dhaba
+    <span data-en="Indraprastha Family Restaurant &amp; Dhaba" data-hi="इन्द्रप्रस्थ फैमिली रेस्टोरेंट एंड ढाबा">Indraprastha Family Restaurant &amp; Dhaba</span>
   </div>
-  <p><span class="veg-mark"></span> Shuddh Shakahari · Bilaspur, Chhattisgarh · Open 10 AM – 12 Midnight<br>
-  © 2026 Indraprastha Family Restaurant &amp; Dhaba. All rights reserved.</p>
+  <p><span class="veg-mark"></span> <span data-en="Shuddh Shakahari · Mohandi, Chhattisgarh · Open 10 AM – 12 Midnight" data-hi="शुद्ध शाकाहारी · मोहंडी, छत्तीसगढ़ · सुबह 10 बजे – रात 12 बजे तक खुला">Shuddh Shakahari · Mohandi, Chhattisgarh · Open 10 AM – 12 Midnight</span><br>
+  <span data-en="© 2026 Indraprastha Family Restaurant &amp; Dhaba. All rights reserved." data-hi="© 2026 इन्द्रप्रस्थ फैमिली रेस्टोरेंट एंड ढाबा. सर्वाधिकार सुरक्षित.">© 2026 Indraprastha Family Restaurant &amp; Dhaba. All rights reserved.</span></p>
 </footer>
 
 <script>
@@ -564,6 +687,34 @@
     });
   }, {threshold:0.15});
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMenu(){
+    hamburgerBtn.classList.remove('open');
+    hamburgerBtn.setAttribute('aria-expanded','false');
+    mobileMenu.classList.remove('open');
+  }
+  hamburgerBtn.addEventListener('click', ()=>{
+    const isOpen = mobileMenu.classList.toggle('open');
+    hamburgerBtn.classList.toggle('open', isOpen);
+    hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', closeMenu));
+
+  const langToggle = document.getElementById('langToggle');
+  let isHindi = false;
+  function applyLang(){
+    document.querySelectorAll('[data-en]').forEach(el=>{
+      el.textContent = isHindi ? el.getAttribute('data-hi') : el.getAttribute('data-en');
+    });
+    document.documentElement.setAttribute('lang', isHindi ? 'hi' : 'en');
+    langToggle.textContent = isHindi ? 'EN' : 'हिं';
+  }
+  langToggle.addEventListener('click', ()=>{
+    isHindi = !isHindi;
+    applyLang();
+  });
 </script>
 
 </body>
