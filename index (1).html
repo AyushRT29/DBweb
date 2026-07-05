@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Indraprastha Family Restaurant & Dhaba </title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhai+2:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --marigold:#FFC93C;
+    --marigold-deep:#F5A623;
+    --saffron:#FF8C32;
+    --dhaba-red:#E23E3E;
+    --dhaba-red-deep:#C22A2A;
+    --cream:#FFF8E8;
+    --cream-2:#FFEFC9;
+    --saag:#3E7C3E;
+    --ink:#4A1E12;
+    --maroon:#7A2020;
+    --line: rgba(226,62,62,0.25);
+    --charcoal:#2A1D14;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,.display{ font-family:'Baloo Bhai 2', sans-serif; }
+  .mono{font-family:'Space Mono', monospace;}
+  a{text-decoration:none;color:inherit;}
+
+  .veg-mark{
+    width:16px;height:16px;
+    border:2px solid var(--saag);
+    display:inline-flex; align-items:center;justify-content:center;
+    border-radius:2px; flex-shrink:0;
+  }
+  .veg-mark::after{ content:''; width:8px;height:8px; background:var(--saag); border-radius:50%; }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    background:rgba(255,248,232,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:2px solid var(--marigold-deep);
+    padding:14px 5%;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{ display:flex; align-items:center; gap:10px; color:var(--maroon); font-size:1.15rem; letter-spacing:0.5px; font-weight:700;}
+  .brand svg{width:34px;height:34px;}
+  .nav-links{ display:flex; gap:28px; font-size:0.92rem; color:var(--ink); font-weight:500;}
+  .nav-links a{ position:relative; padding-bottom:4px; transition:color .25s; }
+  .nav-links a:hover{color:var(--dhaba-red);}
+  .nav-links a::after{ content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--dhaba-red); transition:width .3s; }
+  .nav-links a:hover::after{width:100%;}
+  @media (max-width:720px){ .nav-links{display:none;} }
+  .nav-cta{
+    background:var(--dhaba-red); color:#fff !important; padding:9px 20px;
+    border-radius:30px; font-size:0.85rem; font-weight:600;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; min-height:100vh;
+    background:
+      radial-gradient(ellipse at 50% -10%, #FFE9A8 0%, var(--marigold) 45%, var(--saffron) 100%);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:150px 6% 100px; overflow:hidden;
+  }
+
+  .sunburst{
+    position:absolute; top:50%; left:50%;
+    width:1400px; height:1400px;
+    transform:translate(-50%,-50%);
+    background:repeating-conic-gradient(rgba(255,255,255,0.16) 0deg 6deg, transparent 6deg 12deg);
+    animation:spin 90s linear infinite;
+    pointer-events:none;
+  }
+  @keyframes spin{ from{transform:translate(-50%,-50%) rotate(0deg);} to{transform:translate(-50%,-50%) rotate(360deg);} }
+
+  .bunting{
+    position:absolute; top:0; left:0; width:100%; height:70px;
+    display:flex; justify-content:space-around; align-items:flex-start;
+    pointer-events:none;
+  }
+  .flag{
+    width:0; height:0;
+    border-left:19px solid transparent; border-right:19px solid transparent;
+    border-top:30px solid var(--dhaba-red);
+    margin-top:0;
+    animation:sway 3s ease-in-out infinite;
+    transform-origin:top center;
+  }
+  .flag:nth-child(3n+1){border-top-color:var(--saag);}
+  .flag:nth-child(3n+2){border-top-color:var(--marigold-deep);}
+  .flag:nth-child(2n){animation-delay:.4s;}
+  .flag:nth-child(3n){animation-delay:.9s;}
+  @keyframes sway{ 0%,100%{transform:rotate(-4deg);} 50%{transform:rotate(4deg);} }
+
+  .veg-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:#fff;
+    border:2px solid var(--saag);
+    color:var(--saag);
+    padding:7px 18px; border-radius:30px;
+    font-size:0.78rem; letter-spacing:1.5px; text-transform:uppercase; font-weight:700;
+    margin-bottom:24px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.08);
+    opacity:0; animation:fadeUp .8s .3s forwards;
+    position:relative; z-index:2;
+  }
+
+  .hero h1{
+    color:#fff;
+    font-size:clamp(3rem, 9vw, 6.4rem);
+    line-height:0.95; letter-spacing:2px;
+    -webkit-text-stroke:2px var(--dhaba-red-deep);
+    text-shadow:5px 6px 0 var(--dhaba-red-deep), 5px 6px 24px rgba(0,0,0,0.15);
+    opacity:0; animation:fadeUp .9s .45s forwards;
+    position:relative; z-index:2;
+  }
+  .hero .subtitle{
+    color:var(--maroon); font-size:clamp(1rem,2.4vw,1.4rem); font-weight:600;
+    letter-spacing:3px; text-transform:uppercase; margin-top:14px;
+    opacity:0; animation:fadeUp .9s .6s forwards;
+    position:relative; z-index:2;
+  }
+  .hero .hindi-line{
+    margin-top:16px; color:#fff; background:var(--dhaba-red);
+    display:inline-block; padding:6px 18px; border-radius:20px;
+    font-size:1rem; font-weight:700;
+    opacity:0; animation:fadeUp .9s .75s forwards;
+    position:relative; z-index:2;
+  }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(18px);} to{opacity:1; transform:translateY(0);} }
+
+  .hero-ctas{
+    display:flex; gap:18px; margin-top:40px; flex-wrap:wrap; justify-content:center;
+    opacity:0; animation:fadeUp .9s .9s forwards;
+    position:relative; z-index:2;
+  }
+  .btn{ padding:14px 30px; border-radius:30px; font-weight:700; font-size:0.95rem; letter-spacing:0.5px; transition:transform .25s, box-shadow .25s; display:inline-block; }
+  .btn-primary{ background:var(--dhaba-red); color:#fff; box-shadow:0 10px 24px rgba(194,42,42,0.4); }
+  .btn-ghost{ background:#fff; color:var(--dhaba-red); border:2px solid var(--dhaba-red); }
+  .btn:hover{transform:translateY(-3px) scale(1.03);}
+
+  .mascot-wrap{
+    position:absolute; right:4%; bottom:0; width:260px;
+    opacity:0; animation:mascotIn 1s 1.1s forwards, bounce 3.4s 2.1s infinite ease-in-out;
+    z-index:3;
+  }
+  @keyframes mascotIn{ from{opacity:0; transform:translateY(60px);} to{opacity:1; transform:translateY(0);} }
+  @keyframes bounce{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);} }
+  @media (max-width:900px){ .mascot-wrap{position:relative; right:auto; width:200px; margin-top:20px;} }
+
+  .scroll-cue{
+    position:absolute; bottom:22px; left:50%; transform:translateX(-50%);
+    color:#fff; font-size:0.7rem; letter-spacing:2px; text-transform:uppercase;
+    opacity:.85; animation:bob 2s infinite ease-in-out; z-index:2;
+  }
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+  /* ---------- section shells ---------- */
+  section{padding:110px 6%;}
+  .section-head{ text-align:center; max-width:640px; margin:0 auto 60px; }
+  .eyebrow{ display:inline-block; color:var(--dhaba-red); font-weight:700; letter-spacing:3px; text-transform:uppercase; font-size:0.78rem; margin-bottom:14px; }
+  .section-head h2{ font-size:clamp(2.1rem,4.5vw,3rem); color:var(--maroon); }
+  .section-head p{ margin-top:14px; color:#7a4d3a; font-size:1.02rem; line-height:1.7; }
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  /* ---------- about ---------- */
+  .about{ background:#fff; display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center; position:relative; }
+  @media (max-width:860px){ .about{grid-template-columns:1fr;} }
+  .about-visual{ position:relative; aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+  .about-visual svg{width:100%; height:100%;}
+  .about-copy h3{ font-size:1.9rem; color:var(--dhaba-red); margin-bottom:18px; }
+  .about-copy p{ color:#6b4633; line-height:1.85; margin-bottom:16px; font-size:1.02rem; }
+  .about-tags{ display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+  .tag{ border:2px solid var(--dhaba-red); color:var(--dhaba-red); padding:8px 16px; border-radius:30px; font-size:0.85rem; font-weight:700; display:flex; align-items:center; gap:8px; background:#fff5ee;}
+
+  .speech-bubble{
+    position:absolute; top:-18px; right:10px; background:#fff;
+    border:2px solid var(--marigold-deep); border-radius:16px;
+    padding:10px 16px; font-size:0.85rem; font-weight:600; color:var(--maroon);
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+  }
+  .speech-bubble::after{
+    content:''; position:absolute; bottom:-10px; left:30px;
+    border-width:10px 8px 0; border-style:solid; border-color:#fff transparent transparent;
+  }
+
+  /* ---------- menu ---------- */
+  .menu-section{ background:linear-gradient(180deg, var(--cream-2), var(--cream)); position:relative; }
+  .menu-grid{ display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:30px; max-width:1200px; margin:0 auto; }
+  .menu-card{
+    background:#fff; border-radius:14px; padding:30px 28px 20px;
+    box-shadow:0 16px 34px rgba(226,62,62,0.1);
+    border:2px solid var(--marigold);
+    transition:transform .3s;
+  }
+  .menu-card:hover{transform:translateY(-6px);}
+  .menu-card h3{
+    display:inline-block; background:var(--dhaba-red); color:#fff;
+    padding:8px 22px; border-radius:4px 14px 4px 14px; font-size:1.1rem; letter-spacing:0.5px; margin-bottom:20px;
+  }
+  .menu-item{ display:flex; align-items:baseline; gap:8px; padding:8px 0; border-bottom:1px dashed rgba(122,32,32,0.15); font-size:0.96rem; }
+  .menu-item:last-child{border-bottom:none;}
+  .menu-item .name{color:var(--ink); flex-shrink:0;}
+  .menu-item .dots{ flex:1; border-bottom:1px dotted rgba(122,32,32,0.3); transform:translateY(-4px); }
+  .menu-item .price{ color:var(--dhaba-red-deep); font-weight:700; flex-shrink:0; }
+
+  .beverage-note{
+    max-width:700px; margin:50px auto 0; text-align:center; color:var(--maroon);
+    border:2px dashed var(--marigold-deep); border-radius:14px; padding:24px 28px; background:#fff;
+  }
+  .beverage-note h4{color:var(--dhaba-red); margin-bottom:8px; font-size:1.1rem;}
+  .beverage-note p{color:#7a4d3a; font-size:0.92rem; line-height:1.6;}
+
+  .parcel-strip{
+    text-align:center; margin-top:46px; color:var(--maroon); font-size:0.9rem; letter-spacing:1px;
+    display:flex; align-items:center; justify-content:center; gap:10px; font-weight:600;
+  }
+
+  /* ---------- gallery / illustration strip ---------- */
+  .strip{ background:#fff; padding:70px 6%; display:flex; justify-content:center; gap:60px; flex-wrap:wrap; }
+  .strip-item{ text-align:center; max-width:160px; }
+  .strip-item svg{width:76px;height:76px;}
+  .strip-item p{margin-top:14px; font-size:0.85rem; color:var(--maroon); font-weight:600;}
+
+  /* ---------- location ---------- */
+  .location{ background:linear-gradient(180deg, var(--marigold), var(--saffron)); color:var(--maroon); }
+  .location .section-head h2{color:#fff; -webkit-text-stroke:1.5px var(--dhaba-red-deep);}
+  .location .eyebrow{color:#fff;}
+  .loc-grid{ display:grid; grid-template-columns:1fr 1fr; gap:60px; max-width:1100px; margin:0 auto; align-items:center; }
+  @media (max-width:860px){ .loc-grid{grid-template-columns:1fr;} }
+  .loc-card{ background:#fff; border:2px solid #fff; border-radius:16px; padding:44px; box-shadow:0 20px 40px rgba(0,0,0,0.12);}
+  .loc-row{ display:flex; gap:16px; margin-bottom:26px; }
+  .loc-row:last-child{margin-bottom:0;}
+  .loc-icon{ width:42px; height:42px; flex-shrink:0; border-radius:50%; background:var(--cream-2); display:flex; align-items:center; justify-content:center; }
+  .loc-icon svg{width:20px; height:20px;}
+  .loc-row h4{color:var(--dhaba-red); font-size:0.95rem; letter-spacing:1px; text-transform:uppercase; margin-bottom:6px;}
+  .loc-row p{color:#5c4433; font-size:0.98rem; line-height:1.6;}
+  .edit-flag{ color:#b5651d; font-size:0.75rem; font-style:italic; }
+  .map-visual{
+    position:relative; border-radius:16px; overflow:hidden; border:2px solid #fff;
+    min-height:340px; display:flex; align-items:center; justify-content:center;
+    background:#fff;
+    box-shadow:0 20px 40px rgba(0,0,0,0.12);
+  }
+  .map-visual svg{width:60%; opacity:0.95;}
+  .map-cta{ position:absolute; bottom:26px; left:50%; transform:translateX(-50%); }
+
+  /* ---------- footer ---------- */
+  footer{ background:var(--charcoal); color:#e8c9a0; text-align:center; padding:50px 6% 34px; }
+  footer .brand{justify-content:center; margin-bottom:16px; color:var(--marigold);}
+  footer p{font-size:0.85rem; line-height:1.8;}
+  footer .veg-mark{margin-right:4px;}
+  footer .mascot-mini{width:70px; margin:0 auto 18px; display:block;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">
+    <svg viewBox="0 0 60 60" fill="none">
+      <circle cx="30" cy="30" r="28" fill="#FFC93C" stroke="#E23E3E" stroke-width="2"/>
+      <text x="30" y="38" text-anchor="middle" font-family="Baloo Bhai 2" font-size="20" fill="#7A2020">IP</text>
+    </svg>
+    Indraprastha
+  </div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#location">Visit Us</a>
+  </div>
+  <a href="#location" class="nav-cta">Directions</a>
+</nav>
+
+<section class="hero">
+  <div class="sunburst"></div>
+  <div class="bunting">
+    <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div><div class="flag"></div><div class="flag"></div>
+    <div class="flag"></div><div class="flag"></div><div class="flag"></div>
+  </div>
+
+  <div class="veg-badge"><span class="veg-mark"></span> Shuddh Shakahari &nbsp;•&nbsp; 100% Pure Vegetarian</div>
+  <h1 class="display">INDRAPRASTHA</h1>
+  <div class="subtitle">Family Restaurant &amp; Dhaba</div>
+  <div class="hindi-line">इन्द्रप्रस्थ फेमिली रेस्टोरेंट एण्ड ढाबा — बिलासपुर</div>
+
+  <div class="hero-ctas">
+    <a href="#menu" class="btn btn-primary">See the Menu</a>
+    <a href="#location" class="btn btn-ghost">Get Directions</a>
+  </div>
+
+  <!-- Dhaba wala mascot -->
+  <div class="mascot-wrap">
+    <svg viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- shadow -->
+      <ellipse cx="130" cy="308" rx="70" ry="10" fill="rgba(0,0,0,0.12)"/>
+      <!-- legs -->
+      <rect x="105" y="230" width="20" height="60" rx="8" fill="#3E7C3E"/>
+      <rect x="140" y="230" width="20" height="60" rx="8" fill="#3E7C3E"/>
+      <!-- body / kurta -->
+      <path d="M75 150 Q130 130 185 150 L192 250 Q130 268 68 250 Z" fill="#E23E3E"/>
+      <!-- apron -->
+      <path d="M95 175 L165 175 L158 245 Q130 255 102 245 Z" fill="#FFF8E8" stroke="#F5A623" stroke-width="3"/>
+      <!-- left arm (down, holding thali) -->
+      <path d="M75 160 Q45 175 40 210" stroke="#E23E3E" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <circle cx="38" cy="215" r="9" fill="#8B5A2B"/>
+      <!-- thali -->
+      <ellipse cx="20" cy="222" rx="30" ry="10" fill="#D8D8D8" stroke="#B0B0B0" stroke-width="2"/>
+      <circle cx="10" cy="220" r="6" fill="#F5A623"/>
+      <circle cx="25" cy="218" r="5" fill="#3E7C3E"/>
+      <circle cx="35" cy="222" r="5" fill="#C22A2A"/>
+      <!-- right arm (up, thumbs up) -->
+      <path d="M185 160 Q215 145 222 108" stroke="#E23E3E" stroke-width="22" stroke-linecap="round" fill="none"/>
+      <g transform="translate(210,90)">
+        <circle r="10" fill="#8B5A2B"/>
+        <rect x="-4" y="-16" width="8" height="16" rx="4" fill="#8B5A2B"/>
+      </g>
+      <!-- neck -->
+      <rect x="118" y="118" width="24" height="18" fill="#C88B5A"/>
+      <!-- head -->
+      <circle cx="130" cy="95" r="42" fill="#E4A671"/>
+      <!-- ears -->
+      <circle cx="90" cy="97" r="7" fill="#E4A671"/>
+      <circle cx="170" cy="97" r="7" fill="#E4A671"/>
+      <!-- cap -->
+      <path d="M88 78 Q130 40 172 78 Q172 60 130 55 Q88 60 88 78Z" fill="#fff" stroke="#F5A623" stroke-width="3"/>
+      <rect x="86" y="72" width="88" height="14" rx="7" fill="#fff" stroke="#F5A623" stroke-width="3"/>
+      <!-- eyebrows -->
+      <path d="M108 88 Q116 82 124 88" stroke="#3B2313" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M136 88 Q144 82 152 88" stroke="#3B2313" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <!-- eyes -->
+      <circle cx="116" cy="98" r="4.5" fill="#2A1D14"/>
+      <circle cx="144" cy="98" r="4.5" fill="#2A1D14"/>
+      <!-- cheeks -->
+      <circle cx="104" cy="112" r="7" fill="#E23E3E" opacity="0.25"/>
+      <circle cx="156" cy="112" r="7" fill="#E23E3E" opacity="0.25"/>
+      <!-- moustache -->
+      <path d="M104 116 Q130 132 156 116 Q145 124 130 120 Q115 124 104 116Z" fill="#2A1D14"/>
+      <path d="M104 116 Q94 108 84 112" stroke="#2A1D14" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M156 116 Q166 108 176 112" stroke="#2A1D14" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- smile -->
+      <path d="M120 126 Q130 132 140 126" stroke="#7A2020" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+  </div>
+
+  <div class="scroll-cue">Scroll ↓</div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual reveal">
+    <span class="speech-bubble">Aaiye, thali garam hai! 🍛</span>
+    <svg viewBox="0 0 400 400" fill="none">
+      <circle cx="200" cy="200" r="170" stroke="#F5A623" stroke-width="2" opacity="0.5"/>
+      <circle cx="200" cy="200" r="140" stroke="#E23E3E" stroke-width="2" stroke-dasharray="2 10"/>
+      <g stroke="#3E7C3E" stroke-width="3" fill="none" opacity="0.9">
+        <path d="M200 90 C 230 120, 230 160, 200 190 C 170 160, 170 120, 200 90 Z"/>
+        <path d="M200 210 C 230 240, 230 280, 200 310 C 170 280, 170 240, 200 210 Z"/>
+        <path d="M90 200 C 120 170, 160 170, 190 200 C 160 230, 120 230, 90 200 Z"/>
+        <path d="M210 200 C 240 170, 280 170, 310 200 C 280 230, 240 230, 210 200 Z"/>
+      </g>
+      <circle cx="200" cy="200" r="36" fill="#E23E3E"/>
+      <circle cx="200" cy="200" r="36" stroke="#FFC93C" stroke-width="3" fill="none"/>
+      <text x="200" y="208" text-anchor="middle" font-family="Baloo Bhai 2" font-size="24" fill="#fff">थाली</text>
+    </svg>
+  </div>
+  <div class="about-copy reveal">
+    <span class="eyebrow">Our Story</span>
+    <h3>A dhaba table, kept the way families remember it</h3>
+    <p>Indraprastha has always run on one simple rule: cook it the way ghar ka khaana is cooked, and let people eat until they're full. No shortcuts, no frozen gravies — just tadka hitting hot ghee, tandoors glowing through the evening rush, and a thali that keeps getting refilled without anyone asking twice.</p>
+    <p>It's the kind of place where a highway trucker, a college group splitting a paratha basket, and three generations of the same family celebrating a birthday all end up at neighbouring tables — and somehow, the dhaba feels exactly right for all of them.</p>
+    <div class="about-tags">
+      <span class="tag"><span class="veg-mark"></span> Pure Vegetarian</span>
+      <span class="tag">🔥 Live Tandoor</span>
+      <span class="tag">📦 Parcel Available</span>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div class="strip-item reveal">
+    <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#E23E3E" stroke-width="2" fill="#FFF8E8"/><path d="M40 14 C50 26 50 38 40 50 C30 38 30 26 40 14Z" fill="#E23E3E"/><path d="M40 50 L40 66" stroke="#E23E3E" stroke-width="2"/></svg>
+    <p>Hand-tossed Tandoori Rotis</p>
+  </div>
+  <div class="strip-item reveal">
+    <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#3E7C3E" stroke-width="2" fill="#FFF8E8"/><rect x="20" y="30" width="40" height="26" rx="4" fill="#3E7C3E"/><circle cx="30" cy="30" r="5" fill="#3E7C3E"/><circle cx="50" cy="30" r="5" fill="#3E7C3E"/></svg>
+    <p>Slow-Cooked Paneer Sabzis</p>
+  </div>
+  <div class="strip-item reveal">
+    <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#F5A623" stroke-width="2" fill="#FFF8E8"/><ellipse cx="40" cy="46" rx="20" ry="10" fill="#F5A623"/><rect x="20" y="30" width="40" height="16" rx="8" fill="#F5A623"/></svg>
+    <p>Dal Tadka, Dhaba Style</p>
+  </div>
+  <div class="strip-item reveal">
+    <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="#C22A2A" stroke-width="2" fill="#FFF8E8"/><path d="M28 24 L52 24 L48 56 L32 56 Z" fill="#C22A2A"/></svg>
+    <p>Chai, Coffee &amp; Lassi</p>
+  </div>
+</div>
+
+<section class="menu-section" id="menu">
+  <div class="section-head">
+    <span class="eyebrow">Our Menu</span>
+    <h2>What's Cooking Today</h2>
+    <p>Every dish made fresh to order — prices below are per plate unless noted.</p>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="menu-card reveal">
+      <h3>Starters</h3>
+      <div class="menu-item"><span class="name">Dried Papad</span><span class="dots"></span><span class="price">₹30</span></div>
+      <div class="menu-item"><span class="name">Fried Papad</span><span class="dots"></span><span class="price">₹35</span></div>
+      <div class="menu-item"><span class="name">Masala Papad</span><span class="dots"></span><span class="price">₹40</span></div>
+      <div class="menu-item"><span class="name">French Fries</span><span class="dots"></span><span class="price">₹100</span></div>
+      <div class="menu-item"><span class="name">Chana Roast</span><span class="dots"></span><span class="price">₹130</span></div>
+      <div class="menu-item"><span class="name">Chana Chilli</span><span class="dots"></span><span class="price">₹150</span></div>
+      <div class="menu-item"><span class="name">Paneer Chilli</span><span class="dots"></span><span class="price">₹150</span></div>
+      <div class="menu-item"><span class="name">Sweet Corn Crispy</span><span class="dots"></span><span class="price">₹150</span></div>
+      <div class="menu-item"><span class="name">Mushroom Chilli</span><span class="dots"></span><span class="price">₹200</span></div>
+    </div>
+
+    <div class="menu-card reveal">
+      <h3>Roti &amp; Paratha</h3>
+      <div class="menu-item"><span class="name">Tava Roti</span><span class="dots"></span><span class="price">₹10</span></div>
+      <div class="menu-item"><span class="name">Tava Butter Roti</span><span class="dots"></span><span class="price">₹12</span></div>
+      <div class="menu-item"><span class="name">Tandoori Roti</span><span class="dots"></span><span class="price">₹12</span></div>
+      <div class="menu-item"><span class="name">Tandoori Butter Roti</span><span class="dots"></span><span class="price">₹15</span></div>
+      <div class="menu-item"><span class="name">Plain Paratha</span><span class="dots"></span><span class="price">₹35</span></div>
+      <div class="menu-item"><span class="name">Aloo Paratha</span><span class="dots"></span><span class="price">₹60</span></div>
+      <div class="menu-item"><span class="name">Paneer Paratha</span><span class="dots"></span><span class="price">₹100</span></div>
+    </div>
+
+    <div class="menu-card reveal">
+      <h3>Rice</h3>
+      <div class="menu-item"><span class="name">Plain Rice</span><span class="dots"></span><span class="price">₹70</span></div>
+      <div class="menu-item"><span class="name">Jeera Rice</span><span class="dots"></span><span class="price">₹90</span></div>
+      <div class="menu-item"><span class="name">Masala Rice</span><span class="dots"></span><span class="price">₹100</span></div>
+      <div class="menu-item"><span class="name">Dal Lapeta</span><span class="dots"></span><span class="price">₹100</span></div>
+      <div class="menu-item"><span class="name">Veg Biryani</span><span class="dots"></span><span class="price">₹140</span></div>
+    </div>
+
+    <div class="menu-card reveal">
+      <h3>Dal</h3>
+      <div class="menu-item"><span class="name">Plain Dal</span><span class="dots"></span><span class="price">₹80</span></div>
+      <div class="menu-item"><span class="name">Dal Fry</span><span class="dots"></span><span class="price">₹100</span></div>
+      <div class="menu-item"><span class="name">Dal Tadka</span><span class="dots"></span><span class="price">₹120</span></div>
+    </div>
+
+    <div class="menu-card reveal" style="grid-column:span 2;">
+      <h3>Sabziyaan</h3>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0 30px;">
+        <div>
+          <div class="menu-item"><span class="name">Paneer Masala</span><span class="dots"></span><span class="price">₹200</span></div>
+          <div class="menu-item"><span class="name">Paneer Mutter</span><span class="dots"></span><span class="price">₹200</span></div>
+          <div class="menu-item"><span class="name">Paneer Palak</span><span class="dots"></span><span class="price">₹200</span></div>
+          <div class="menu-item"><span class="name">Paneer Bhurji</span><span class="dots"></span><span class="price">₹250</span></div>
+          <div class="menu-item"><span class="name">Mushroom Masala</span><span class="dots"></span><span class="price">₹200</span></div>
+          <div class="menu-item"><span class="name">Mutter Masala</span><span class="dots"></span><span class="price">₹160</span></div>
+          <div class="menu-item"><span class="name">Mix Veg</span><span class="dots"></span><span class="price">₹160</span></div>
+          <div class="menu-item"><span class="name">Tamatar Chutney</span><span class="dots"></span><span class="price">₹140</span></div>
+        </div>
+        <div>
+          <div class="menu-item"><span class="name">Sev-Bhaji Doodh</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name">Sev Tamatar</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name">Chana Masala</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name">Gobhi Masala</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name">Karela Masala</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name">Bhindi Masala</span><span class="dots"></span><span class="price">₹140</span></div>
+          <div class="menu-item"><span class="name">Aloo Jeera</span><span class="dots"></span><span class="price">₹140</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="beverage-note reveal">
+    <h4>Chai • Coffee • Lassi</h4>
+    <p>Fresh-brewed chai, filter coffee and thick lassi — ask your server for today's rates.</p>
+  </div>
+
+  <div class="parcel-strip">📦 पार्सल सुविधा उपलब्ध है — Parcel / Takeaway available</div>
+</section>
+
+<section class="location" id="location">
+  <div class="section-head">
+    <span class="eyebrow">Visit Us</span>
+    <h2>Find Us in Mohandi,CG</h2>
+  </div>
+  <div class="loc-grid">
+    <div class="loc-card reveal">
+      <div class="loc-row">
+        <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-7.2 7-12a7 7 0 10-14 0c0 4.8 7 12 7 12z" stroke="#E23E3E" stroke-width="1.5"/><circle cx="12" cy="9" r="2.5" stroke="#E23E3E" stroke-width="1.5"/></svg></div>
+        <div>
+          <h4>Address</h4>
+          <p>Indraprastha Family Restaurant &amp; Dhaba, Mo, Chhattisgarh<br><span class="edit-flag">— add the exact street address here, or just rely on the "Get Directions" button which already points to your Google Maps pin</span></p>
+        </div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#E23E3E" stroke-width="1.5"/><path d="M12 7v5l3.5 2" stroke="#E23E3E" stroke-width="1.5"/></svg></div>
+        <div>
+          <h4>Hours</h4>
+          <p>Open daily, 10:00 AM – 12:00 Midnight</p>
+        </div>
+      </div>
+      <div class="loc-row">
+        <div class="loc-icon"><svg viewBox="0 0 24 24" fill="none"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 005 5L16 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" stroke="#E23E3E" stroke-width="1.3"/></svg></div>
+        <div>
+          <h4>Call / WhatsApp</h4>
+          <p>+91-XXXXX-XXXXX <span class="edit-flag">(swap in your number — search "XXXXX-XXXXX" in the code to find this spot)</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-visual reveal">
+      <svg viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="120" stroke="#F5A623" stroke-width="2" opacity="0.5"/>
+        <path d="M150 60 C185 95 185 140 150 175 C115 140 115 95 150 60Z" fill="#E23E3E" opacity="0.9"/>
+        <circle cx="150" cy="115" r="16" fill="#fff"/>
+      </svg>
+      <a href="https://maps.app.goo.gl/2es8eNYr615iiXXSA" target="_blank" rel="noopener" class="btn btn-primary map-cta">Open in Google Maps</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <svg class="mascot-mini" viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="130" cy="95" r="42" fill="#E4A671"/>
+    <path d="M88 78 Q130 40 172 78 Q172 60 130 55 Q88 60 88 78Z" fill="#fff" stroke="#F5A623" stroke-width="3"/>
+    <rect x="86" y="72" width="88" height="14" rx="7" fill="#fff" stroke="#F5A623" stroke-width="3"/>
+    <circle cx="116" cy="98" r="4.5" fill="#2A1D14"/>
+    <circle cx="144" cy="98" r="4.5" fill="#2A1D14"/>
+    <path d="M104 116 Q130 132 156 116 Q145 124 130 120 Q115 124 104 116Z" fill="#2A1D14"/>
+    <path d="M104 116 Q94 108 84 112" stroke="#2A1D14" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M156 116 Q166 108 176 112" stroke="#2A1D14" stroke-width="5" stroke-linecap="round" fill="none"/>
+  </svg>
+  <div class="brand">
+    <svg viewBox="0 0 60 60" fill="none" width="30" height="30">
+      <circle cx="30" cy="30" r="28" fill="#FFC93C" stroke="#E23E3E" stroke-width="2"/>
+      <text x="30" y="38" text-anchor="middle" font-family="Baloo Bhai 2" font-size="20" fill="#7A2020">IP</text>
+    </svg>
+    Indraprastha Family Restaurant &amp; Dhaba
+  </div>
+  <p><span class="veg-mark"></span> Shuddh Shakahari · Bilaspur, Chhattisgarh · Open 10 AM – 12 Midnight<br>
+  © 2026 Indraprastha Family Restaurant &amp; Dhaba. All rights reserved.</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
